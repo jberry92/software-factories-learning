@@ -22,6 +22,19 @@ _Avoid_: Admin (on its own), the team, Staff
 A Student who buys and manages a Team Licence. A Team Admin has no say over Refund Requests.
 _Avoid_: Admin (on its own)
 
+### Lesson conversations
+
+**Question**:
+A Student's top-level post in a lesson discussion, whether or not it is phrased as a question.
+
+**Reply**:
+A comment directly under a top-level post in a lesson discussion.
+_Avoid_: Response
+
+**Question Participant**:
+A Student who wrote a Question or at least one Reply to it.
+_Avoid_: Follower, Viewer
+
 ### Enrollment
 
 **Enrollment**:
