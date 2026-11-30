@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knock test: what happened</title>
+<style>
+  :root { font: 17px/1.6 system-ui,sans-serif; color: #19382e; background: #f4f7f5; }
+  body { max-width: 850px; margin: 40px auto; padding: 0 22px 50px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 12px; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; } h3 { margin: 0 0 14px; }
+  .eyebrow { text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; font-weight: 750; }
+  .muted,small { color: #53685e; } .intro { font-size: 1.1rem; }
+  section,details { background: white; border: 1px solid #d8e2dc; border-radius: 10px; padding: 24px; margin-top: 22px; }
+  .people { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px; margin: 22px 0; }
+  .person { background: #f4f7f5; border-radius: 8px; padding: 20px; }
+  .notification { background: white; border: 1px solid #c7d8cd; padding: 16px; border-radius: 6px; }
+  .status { display: inline-block; background: #e1eee5; border-radius: 20px; padding: 2px 12px; margin-top: 12px; font-weight: 650; }
+  .empty { color: #53685e; padding: 16px 0; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #a6bfb0; background: white; border-radius: 6px; padding: 8px 12px; margin: 4px 4px 4px 0; }
+  button[aria-pressed=true],#next { background: #215b40; color: white; }
+  button:focus-visible { outline: 3px solid #9eae38; outline-offset: 3px; }
+  #story { min-height: 80px; } .note { border-left: 3px solid #9cb9a6; padding-left: 14px; }
+  li { margin: 9px 0; } summary { cursor: pointer; font-weight: 650; }
+  pre { font-size: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  footer { margin-top: 24px; color: #53685e; font-size: .85rem; }
+</style>
+<header>
+  <div class="eyebrow">Two dummy notifications · Real Knock test · Not an app design</div>
+  <h1>Knock passed the basic in-app checks.</h1>
+  <p class="intro">We sent a notification to a test Instructor and another to a test Student.
+    Both arrived. Each person could access only their own notifications.
+    The notifications were still there when we checked again.</p>
+  <p><strong>Your decision: keep Knock.</strong> We still need to decide what the actual
+    Cadence notification menu looks like and how it behaves.</p>
+</header>
+<section>
+  <h2>See what happened</h2>
+  <p class="muted">These buttons show the results we recorded. They do not send anything.</p>
+  <nav id="steps" aria-label="Test walkthrough"></nav>
+  <div id="story" aria-live="polite">
+    <h3 id="heading"></h3>
+    <p id="explanation"></p>
+  </div>
+  <div id="people" class="people"></div>
+  <p id="meaning" class="note"></p>
+  <button id="next">Next step →</button>
+  <p class="muted"><small>The cards above explain the test results. They are not the final
+    notification wording or proposed Cadence UI.</small></p>
+</section>
+<section>
+  <h2>What this tells us</h2>
+  <ul>
+    <li><strong>Notifications can arrive while someone is away.</strong> Neither test person
+      had Cadence open. Their notifications were created anyway.</li>
+    <li><strong>Knock remembers read state.</strong> Marking the Instructor’s item read
+      did not change the Student’s item.</li>
+    <li><strong>The two test feeds were isolated.</strong> Attempts to read the other
+      person’s feed—or mark their notification read—were blocked.</li>
+    <li><strong>Email is not required.</strong> Neither test identity had an email address,
+      and this workflow used only the in-app channel.</li>
+  </ul>
+  <h2>What we have not decided or proved</h2>
+  <p>This was a small vendor check, <strong>not a working Cadence integration</strong>.
+    It does not prove long-term retention, reliable delivery during failures,
+    duplicate prevention, or live browser updates.</p>
+  <p>What marks something read, what the bell counts, how long notifications remain,
+    and what happens when a conversation becomes unavailable are still separate
+    product decisions.</p>
+  <p>No real Students were contacted. No Question or Reply text was copied to Knock.
+    Only two test notifications were delivered, within the Free allowance you checked.</p>
+</section>
+<details>
+  <summary>Technical evidence and limits — optional</summary>
+  <p>This is the supporting API evidence, not something you need to read to make the decision.</p>
+  <p id="account"></p>
+  <p id="timing"></p>
+  <p id="correction"></p>
+  <h2>Documentation, not measured guarantees</h2>
+  <ul id="sources"></ul>
+  <p>The exact dashboard billing delta was not collected. Under documented metering,
+    two delivered recipient/channel notifications count as two messages.
+    Free is not a hard spending cap; Development in-app delivery can use allowance.</p>
+  <p>Credentials and signed tokens are not included in this file.</p>
+  <details>
+    <summary>Full sanitized observations</summary>
+    <pre id="raw"></pre>
+  </details>
+</details>
+<footer>Disposable validation for “Validate Knock in-app notification fit.”
+  This file works offline and sends no notifications. Do not merge it into the app.</footer>
+<script>
+const evidence = /* OBSERVATIONS_START */ {"kind":"cadence-knock-in-app-fit","startedAt":"2026-11-30T14:26:05.383Z","environment":"jberry / Development (human-confirmed; test-key prefixes checked)","plan":"Free (human-confirmed during setup; allowance rechecked for this capture)","allowance":"Human checked current included allowance and approved at most two messages; exact usage/reset/payment status not collected.","workflow":"wf-cadence-in-app-fit-v1","workflowConfiguration":"Human confirmed one in-app feed step committed to Development; no email, delay, batching or dashboard test sends. Runtime key cannot inspect the workflow definition.","channel":"503e27c6-e439-4f61-9391-28d043e8e48f","recipients":{"instructor":"wf-cadence-setup-instructor-v1","student":"wf-cadence-setup-student-v1"},"conversation":"wf-cadence-conversation-v1","approvedMessageCeiling":2,"httpRequests":53,"sends":[{"activityType":"question","recipient":"wf-cadence-setup-instructor-v1","actor":"wf-cadence-setup-student-v1","requestedAt":"2026-11-30T14:31:24.198Z","state":"accepted","idempotencyKey":"wf-cadence-in-app-fit-v1-wf-cadence-question-v1-2026-11-30","httpStatus":200,"workflowRunId":"8ec14f0d-d648-502e-96ec-49bb4a51e737","observedInFeedAfterMs":856},{"activityType":"reply","recipient":"wf-cadence-setup-student-v1","actor":"wf-cadence-setup-instructor-v1","requestedAt":"2026-11-30T14:31:25.400Z","state":"accepted","idempotencyKey":"wf-cadence-in-app-fit-v1-wf-cadence-reply-v1-2026-11-30","httpStatus":200,"workflowRunId":"32b0429f-7470-560e-a3aa-911c11a9625f","observedInFeedAfterMs":894}],"checks":[{"label":"instructor is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:26:05.852Z"},{"label":"student is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:26:06.236Z"},{"label":"Before sends: student cannot read instructor feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:26:06.380Z"},{"label":"Before sends: instructor cannot read student feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:26:06.598Z"},{"label":"Before sends: unsigned feed rejected with missing_user_token","passed":true,"httpStatus":400,"at":"2026-11-30T14:26:06.727Z"},{"label":"Before any workflow sends: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:26:06.887Z"},{"label":"Before any workflow sends: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:26:07.042Z"},{"label":"Both workflow-filtered feeds start empty","passed":true,"at":"2026-11-30T14:26:07.044Z"},{"label":"question trigger accepted for instructor","passed":false,"httpStatus":404,"at":"2026-11-30T14:26:07.178Z"},{"label":"instructor is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:23.016Z"},{"label":"student is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:23.391Z"},{"label":"Before sends: student cannot read instructor feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:31:23.556Z"},{"label":"Before sends: instructor cannot read student feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:31:23.706Z"},{"label":"Before sends: unsigned feed rejected with missing_user_token","passed":true,"httpStatus":400,"at":"2026-11-30T14:31:23.828Z"},{"label":"Before any workflow sends: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:23.985Z"},{"label":"Before any workflow sends: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:24.195Z"},{"label":"Both workflow-filtered feeds start empty","passed":true,"at":"2026-11-30T14:31:24.198Z"},{"label":"question trigger accepted for instructor","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:24.351Z"},{"label":"question: feed sample 1","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:24.516Z"},{"label":"question: feed sample 2","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:24.724Z"},{"label":"question: feed sample 3","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:24.887Z"},{"label":"question: feed sample 4","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:25.053Z"},{"label":"question found in recipient feed within bounded sampling","passed":true,"at":"2026-11-30T14:31:25.055Z"},{"label":"Student Question → Instructor: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:25.245Z"},{"label":"Student Question → Instructor: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:25.398Z"},{"label":"Only Instructor has the Question notification; author gets none","passed":true,"at":"2026-11-30T14:31:25.399Z"},{"label":"reply trigger accepted for student","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:25.538Z"},{"label":"reply: feed sample 1","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:25.768Z"},{"label":"reply: feed sample 2","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:25.931Z"},{"label":"reply: feed sample 3","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:26.084Z"},{"label":"reply: feed sample 4","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:26.292Z"},{"label":"reply found in recipient feed within bounded sampling","passed":true,"at":"2026-11-30T14:31:26.294Z"},{"label":"Instructor Reply → Student Question Participant: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:26.450Z"},{"label":"Instructor Reply → Student Question Participant: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:26.604Z"},{"label":"Each recipient has one unread item for the same conversation","passed":true,"at":"2026-11-30T14:31:26.607Z"},{"label":"After sends with populated feeds: student cannot read instructor feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:31:26.816Z"},{"label":"After sends with populated feeds: instructor cannot read student feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:31:26.952Z"},{"label":"After sends with populated feeds: unsigned feed rejected with missing_user_token","passed":true,"httpStatus":400,"at":"2026-11-30T14:31:27.071Z"},{"label":"Student cannot mark Instructor's message read","passed":true,"httpStatus":403,"at":"2026-11-30T14:31:27.225Z"},{"label":"Denied cross-recipient read-state change: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:27.377Z"},{"label":"Denied cross-recipient read-state change: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:27.541Z"},{"label":"Denied mutation leaves Instructor item unread","passed":true,"at":"2026-11-30T14:31:27.543Z"},{"label":"Instructor can mark own item read","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:27.703Z"},{"label":"Instructor marks own item read; fresh authenticated fetch: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:27.867Z"},{"label":"Instructor marks own item read; fresh authenticated fetch: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:28.059Z"},{"label":"Knock stores Instructor read state; Student remains unread","passed":true,"at":"2026-11-30T14:31:28.061Z"},{"label":"Server message and recipient feed agree on read timestamp","passed":true,"httpStatus":200,"at":"2026-11-30T14:31:28.190Z"},{"label":"instructor is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:32:00.147Z"},{"label":"student is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:32:00.530Z"},{"label":"Later visit: fresh process and freshly signed tokens: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:32:00.698Z"},{"label":"Later visit: fresh process and freshly signed tokens: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:32:00.894Z"},{"label":"Later visit: same instructor items and authoritative read state","passed":true,"at":"2026-11-30T14:32:00.897Z"},{"label":"Later visit: same student items and authoritative read state","passed":true,"at":"2026-11-30T14:32:00.898Z"},{"label":"Later visit with populated feeds: student cannot read instructor feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:32:01.135Z"},{"label":"Later visit with populated feeds: instructor cannot read student feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:32:01.279Z"},{"label":"Later visit with populated feeds: unsigned feed rejected with missing_user_token","passed":true,"httpStatus":400,"at":"2026-11-30T14:32:01.417Z"},{"label":"instructor is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:33:16.149Z"},{"label":"student is the expected synthetic identity without email/phone","passed":true,"httpStatus":200,"at":"2026-11-30T14:33:16.522Z"},{"label":"Later visit: fresh process and freshly signed tokens: instructor authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:33:16.688Z"},{"label":"Later visit: fresh process and freshly signed tokens: student authenticated feed","passed":true,"httpStatus":200,"at":"2026-11-30T14:33:16.919Z"},{"label":"Later visit: same instructor items and authoritative read state","passed":true,"at":"2026-11-30T14:33:16.922Z"},{"label":"Later visit: same student items and authoritative read state","passed":true,"at":"2026-11-30T14:33:16.923Z"},{"label":"Later visit with populated feeds: student cannot read instructor feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:33:17.066Z"},{"label":"Later visit with populated feeds: instructor cannot read student feed","passed":true,"httpStatus":403,"at":"2026-11-30T14:33:17.202Z"},{"label":"Later visit with populated feeds: unsigned feed rejected with missing_user_token","passed":true,"httpStatus":400,"at":"2026-11-30T14:33:17.329Z"}],"snapshots":[{"key":"empty","label":"Before any workflow sends","at":"2026-11-30T14:26:07.043Z","feeds":{"instructor":{"total":0,"unread":0,"unseen":0,"entries":[]},"student":{"total":0,"unread":0,"unseen":0,"entries":[]}}},{"key":"empty","label":"Before any workflow sends","at":"2026-11-30T14:31:24.197Z","feeds":{"instructor":{"total":0,"unread":0,"unseen":0,"entries":[]},"student":{"total":0,"unread":0,"unseen":0,"entries":[]}}},{"key":"question","label":"Student Question → Instructor","at":"2026-11-30T14:31:25.399Z","feeds":{"instructor":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYg7dgmq34VfLIHnm27cL3iM7","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-question-v1","activityType":"question","insertedAt":"2026-11-30T14:31:24.836100Z","readAt":null,"seenAt":null,"archivedAt":null}]},"student":{"total":0,"unread":0,"unseen":0,"entries":[]}}},{"key":"reply","label":"Instructor Reply → Student Question Participant","at":"2026-11-30T14:31:26.606Z","feeds":{"instructor":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYg7dgmq34VfLIHnm27cL3iM7","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-question-v1","activityType":"question","insertedAt":"2026-11-30T14:31:24.836100Z","readAt":null,"seenAt":null,"archivedAt":null}]},"student":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYgR8aX8ZGp7oMekBzkazRpDs","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-reply-v1","activityType":"reply","insertedAt":"2026-11-30T14:31:26.036616Z","readAt":null,"seenAt":null,"archivedAt":null}]}}},{"key":"cross-write","label":"Denied cross-recipient read-state change","at":"2026-11-30T14:31:27.542Z","feeds":{"instructor":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYg7dgmq34VfLIHnm27cL3iM7","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-question-v1","activityType":"question","insertedAt":"2026-11-30T14:31:24.836100Z","readAt":null,"seenAt":null,"archivedAt":null}]},"student":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYgR8aX8ZGp7oMekBzkazRpDs","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-reply-v1","activityType":"reply","insertedAt":"2026-11-30T14:31:26.036616Z","readAt":null,"seenAt":null,"archivedAt":null}]}}},{"key":"read","label":"Instructor marks own item read; fresh authenticated fetch","at":"2026-11-30T14:31:28.061Z","feeds":{"instructor":{"total":1,"unread":0,"unseen":1,"entries":[{"id":"3MpYg7dgmq34VfLIHnm27cL3iM7","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-question-v1","activityType":"question","insertedAt":"2026-11-30T14:31:24.836100Z","readAt":"2026-11-30T14:31:27.636190Z","seenAt":null,"archivedAt":null}]},"student":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYgR8aX8ZGp7oMekBzkazRpDs","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-reply-v1","activityType":"reply","insertedAt":"2026-11-30T14:31:26.036616Z","readAt":null,"seenAt":null,"archivedAt":null}]}}},{"key":"revisit","label":"Later visit: fresh process and freshly signed tokens","at":"2026-11-30T14:32:00.896Z","feeds":{"instructor":{"total":1,"unread":0,"unseen":1,"entries":[{"id":"3MpYg7dgmq34VfLIHnm27cL3iM7","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-question-v1","activityType":"question","insertedAt":"2026-11-30T14:31:24.836100Z","readAt":"2026-11-30T14:31:27.636190Z","seenAt":null,"archivedAt":null}]},"student":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYgR8aX8ZGp7oMekBzkazRpDs","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-reply-v1","activityType":"reply","insertedAt":"2026-11-30T14:31:26.036616Z","readAt":null,"seenAt":null,"archivedAt":null}]}}},{"key":"revisit","label":"Later visit: fresh process and freshly signed tokens","at":"2026-11-30T14:33:16.920Z","feeds":{"instructor":{"total":1,"unread":0,"unseen":1,"entries":[{"id":"3MpYg7dgmq34VfLIHnm27cL3iM7","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-question-v1","activityType":"question","insertedAt":"2026-11-30T14:31:24.836100Z","readAt":"2026-11-30T14:31:27.636190Z","seenAt":null,"archivedAt":null}]},"student":{"total":1,"unread":1,"unseen":1,"entries":[{"id":"3MpYgR8aX8ZGp7oMekBzkazRpDs","conversationId":"wf-cadence-conversation-v1","activityId":"wf-cadence-reply-v1","activityType":"reply","insertedAt":"2026-11-30T14:31:26.036616Z","readAt":null,"seenAt":null,"archivedAt":null}]}}}],"captureComplete":true,"revisitComplete":true,"limitations":["Synthetic events only. Cadence event capture, Enrollment eligibility, identity/session binding and navigation access checks are not integrated or validated.","REST feed creation/fetch, not a WebSocket/browser real-time test or a latency guarantee.","A later fresh-process fetch demonstrates short-lived persistence only, not an aging/retention test.","Read/unread mutations demonstrate vendor affordances; they do not choose Cadence's final read actions, badge or interaction.","No retry/duplicate guarantee, outage behavior, unavailable-target behavior, or final lifecycle policy is established.","No exact dashboard metering delta or verified hard cap. No paid spending, email or real-recipient delivery."],"documentation":[{"url":"https://docs.knock.app/manage-your-account/knock-plans","finding":"A successfully delivered recipient/channel message counts once; Development usage can accrue; in-app feeds do not support sandbox mode."},{"url":"https://knock.app/pricing","finding":"Free advertises 10,000 messages/month; FAQ says messages are not hard-capped. Documentation, not a verified account-specific cap."},{"url":"https://docs.knock.app/manage-your-account/data-retention","finding":"Feed items and status updates remain available indefinitely; Free message logs and API logs expire after 30 days. Not tested by aging."},{"url":"https://docs.knock.app/integrations/in-app/feeds","finding":"Sent content/metadata cannot be updated; default responses include trigger data and recipient/actor properties. Minimal metadata and authorized Cadence detail lookups matter."}],"stopped":false,"rejectedTriggers":[{"activityType":"question","recipient":"wf-cadence-setup-instructor-v1","actor":"wf-cadence-setup-student-v1","requestedAt":"2026-11-30T14:26:07.045Z","state":"not-confirmed-do-not-retry","idempotencyKey":"wf-cadence-in-app-fit-v1-wf-cadence-question-v1-2026-11-30","httpStatus":404}],"workflowCorrection":{"at":"2026-11-30T14:31:22.471Z","observation":"Human reported Trigger API Call → End (empty draft); then added the in-app step and confirmed a Development commit.","reasonForResume":"Original request returned explicit HTTP 404 with no accepted run. Only successful responses are idempotency-cached per vendor docs. Preserve rejection and reuse the same key; still at most two accepted one-recipient triggers.","source":"https://docs.knock.app/api-reference/overview/idempotent-requests"},"captureFinishedAt":"2026-11-30T14:31:28.191Z","lastRevisitAt":"2026-11-30T14:33:16.920Z","revisitAgeSeconds":112} /* OBSERVATIONS_END */;
+
+// Pure inspection model: each step selects an actual captured state, never
+// calculates or pretends to execute a vendor action.
+const steps = [
+  {
+    label: "1. Question",
+    key: "question",
+    heading: "A Student asks a Question.",
+    explanation: "The Instructor gets a notification. The Student gets nothing about their own post.",
+    meaning: "This worked without either person having Cadence open.",
+  },
+  {
+    label: "2. Reply",
+    key: "reply",
+    heading: "The Instructor replies.",
+    explanation: "The Student who asked the Question gets a notification about the Reply. The Instructor does not get a notification about their own Reply.",
+    meaning: "Cadence chose these recipients for the test. Knock delivered to those recipients; it does not decide who is eligible.",
+  },
+  {
+    label: "3. Privacy",
+    key: "cross-write",
+    heading: "Can one person access the other person’s notifications?",
+    explanation: "We tried reading each person’s feed as the other person. We also tried marking the Instructor’s notification read as the Student. Knock blocked every attempt.",
+    meaning: "The Instructor’s notification stayed unread. Knowing its identifier was not enough to change it.",
+  },
+  {
+    label: "4. Read",
+    key: "read",
+    heading: "The Instructor marks their own notification read.",
+    explanation: "Knock remembers that change. The Student’s separate notification stays unread.",
+    meaning: "This was a test action only. We have not decided which action in Cadence should mark a notification read.",
+  },
+  {
+    label: "5. Return later",
+    key: "revisit",
+    heading: "We leave, then check again.",
+    explanation: "A new validation process fetches the feeds with fresh credentials. The same two notifications are still there, with the same read state. We send nothing else.",
+    meaning: "This proves they survived this short return visit—not that they will remain forever.",
+  },
+];
+function observedState(data, index) {
+  return data.snapshots.findLast(item => item.key === steps[index].key);
+}
+const el = id => document.getElementById(id);
+function text(parent, tag, content, className) {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
+}
+let selected = 0;
+function show(index) {
+  selected = index;
+  const step = steps[index];
+  const snapshot = observedState(evidence, index);
+  el("heading").textContent = step.heading;
+  el("explanation").textContent = snapshot ? step.explanation : "This result has not been captured.";
+  el("meaning").textContent = step.meaning + (step.key === "revisit" && evidence.revisitComplete
+    ? ` We checked again ${evidence.revisitAgeSeconds} seconds after the first notification was created.` : "");
+  for (const [i, button] of [...el("steps").children].entries()) button.setAttribute("aria-pressed", i === index);
+  el("people").replaceChildren();
+  if (snapshot) {
+    for (const role of ["instructor", "student"]) {
+      const person = text(el("people"), "article", "", "person");
+      text(person, "h3", role === "instructor" ? "Instructor" : "Student who asked");
+      const feed = snapshot.feeds[role];
+      if (!feed.entries.length) text(person, "div", "No notification.", "empty");
+      for (const entry of feed.entries) {
+        const card = text(person, "div", "", "notification");
+        text(card, "strong", entry.activityType === "question"
+          ? "A Student posted a Question." : "The Instructor replied to your Question.");
+        text(card, "div", "About the same test lesson conversation", "muted");
+        text(card, "span", entry.readAt ? "Read" : "Unread", "status");
+      }
+    }
+  }
+  el("next").textContent = index === steps.length - 1 ? "Start again" : "Next step →";
+}
+if (evidence) {
+  steps.forEach((step, index) => {
+    const button = text(el("steps"), "button", step.label);
+    button.onclick = () => show(index);
+  });
+  el("next").onclick = () => show((selected + 1) % steps.length);
+  el("account").textContent = `${evidence.environment}. ${evidence.plan}. ${evidence.allowance}`;
+  el("timing").textContent = "The two items were first observed in their REST feeds " +
+    evidence.sends.map(send => `${send.observedInFeedAfterMs} ms`).join(" and ") +
+    " after their respective trigger calls started. These are observations, not a delivery guarantee or WebSocket test.";
+  el("correction").textContent = evidence.workflowCorrection
+    ? "Setup correction: the first trigger returned HTTP 404. The human reported an empty draft workflow, added its in-app step and activated it in Development. The controlled resume succeeded; the rejection remains in the evidence."
+    : "";
+  for (const source of evidence.documentation) {
+    const item = text(el("sources"), "li", source.finding + " ");
+    const link = text(item, "a", "Source");
+    link.href = source.url;
+    link.rel = "noreferrer";
+  }
+  el("raw").textContent = JSON.stringify(evidence, null, 2);
+  show(0);
+} else {
+  el("heading").textContent = "No test results captured yet.";
+  el("next").disabled = true;
+}
+</script>
+</html>

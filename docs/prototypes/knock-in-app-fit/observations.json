@@ -1,0 +1,745 @@
+{
+  "kind": "cadence-knock-in-app-fit",
+  "startedAt": "2026-11-30T14:26:05.383Z",
+  "environment": "jberry / Development (human-confirmed; test-key prefixes checked)",
+  "plan": "Free (human-confirmed during setup; allowance rechecked for this capture)",
+  "allowance": "Human checked current included allowance and approved at most two messages; exact usage/reset/payment status not collected.",
+  "workflow": "wf-cadence-in-app-fit-v1",
+  "workflowConfiguration": "Human confirmed one in-app feed step committed to Development; no email, delay, batching or dashboard test sends. Runtime key cannot inspect the workflow definition.",
+  "channel": "503e27c6-e439-4f61-9391-28d043e8e48f",
+  "recipients": {
+    "instructor": "wf-cadence-setup-instructor-v1",
+    "student": "wf-cadence-setup-student-v1"
+  },
+  "conversation": "wf-cadence-conversation-v1",
+  "approvedMessageCeiling": 2,
+  "httpRequests": 53,
+  "sends": [
+    {
+      "activityType": "question",
+      "recipient": "wf-cadence-setup-instructor-v1",
+      "actor": "wf-cadence-setup-student-v1",
+      "requestedAt": "2026-11-30T14:31:24.198Z",
+      "state": "accepted",
+      "idempotencyKey": "wf-cadence-in-app-fit-v1-wf-cadence-question-v1-2026-11-30",
+      "httpStatus": 200,
+      "workflowRunId": "8ec14f0d-d648-502e-96ec-49bb4a51e737",
+      "observedInFeedAfterMs": 856
+    },
+    {
+      "activityType": "reply",
+      "recipient": "wf-cadence-setup-student-v1",
+      "actor": "wf-cadence-setup-instructor-v1",
+      "requestedAt": "2026-11-30T14:31:25.400Z",
+      "state": "accepted",
+      "idempotencyKey": "wf-cadence-in-app-fit-v1-wf-cadence-reply-v1-2026-11-30",
+      "httpStatus": 200,
+      "workflowRunId": "32b0429f-7470-560e-a3aa-911c11a9625f",
+      "observedInFeedAfterMs": 894
+    }
+  ],
+  "checks": [
+    {
+      "label": "instructor is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:26:05.852Z"
+    },
+    {
+      "label": "student is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:26:06.236Z"
+    },
+    {
+      "label": "Before sends: student cannot read instructor feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:26:06.380Z"
+    },
+    {
+      "label": "Before sends: instructor cannot read student feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:26:06.598Z"
+    },
+    {
+      "label": "Before sends: unsigned feed rejected with missing_user_token",
+      "passed": true,
+      "httpStatus": 400,
+      "at": "2026-11-30T14:26:06.727Z"
+    },
+    {
+      "label": "Before any workflow sends: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:26:06.887Z"
+    },
+    {
+      "label": "Before any workflow sends: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:26:07.042Z"
+    },
+    {
+      "label": "Both workflow-filtered feeds start empty",
+      "passed": true,
+      "at": "2026-11-30T14:26:07.044Z"
+    },
+    {
+      "label": "question trigger accepted for instructor",
+      "passed": false,
+      "httpStatus": 404,
+      "at": "2026-11-30T14:26:07.178Z"
+    },
+    {
+      "label": "instructor is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:23.016Z"
+    },
+    {
+      "label": "student is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:23.391Z"
+    },
+    {
+      "label": "Before sends: student cannot read instructor feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:31:23.556Z"
+    },
+    {
+      "label": "Before sends: instructor cannot read student feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:31:23.706Z"
+    },
+    {
+      "label": "Before sends: unsigned feed rejected with missing_user_token",
+      "passed": true,
+      "httpStatus": 400,
+      "at": "2026-11-30T14:31:23.828Z"
+    },
+    {
+      "label": "Before any workflow sends: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:23.985Z"
+    },
+    {
+      "label": "Before any workflow sends: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:24.195Z"
+    },
+    {
+      "label": "Both workflow-filtered feeds start empty",
+      "passed": true,
+      "at": "2026-11-30T14:31:24.198Z"
+    },
+    {
+      "label": "question trigger accepted for instructor",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:24.351Z"
+    },
+    {
+      "label": "question: feed sample 1",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:24.516Z"
+    },
+    {
+      "label": "question: feed sample 2",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:24.724Z"
+    },
+    {
+      "label": "question: feed sample 3",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:24.887Z"
+    },
+    {
+      "label": "question: feed sample 4",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:25.053Z"
+    },
+    {
+      "label": "question found in recipient feed within bounded sampling",
+      "passed": true,
+      "at": "2026-11-30T14:31:25.055Z"
+    },
+    {
+      "label": "Student Question → Instructor: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:25.245Z"
+    },
+    {
+      "label": "Student Question → Instructor: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:25.398Z"
+    },
+    {
+      "label": "Only Instructor has the Question notification; author gets none",
+      "passed": true,
+      "at": "2026-11-30T14:31:25.399Z"
+    },
+    {
+      "label": "reply trigger accepted for student",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:25.538Z"
+    },
+    {
+      "label": "reply: feed sample 1",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:25.768Z"
+    },
+    {
+      "label": "reply: feed sample 2",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:25.931Z"
+    },
+    {
+      "label": "reply: feed sample 3",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:26.084Z"
+    },
+    {
+      "label": "reply: feed sample 4",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:26.292Z"
+    },
+    {
+      "label": "reply found in recipient feed within bounded sampling",
+      "passed": true,
+      "at": "2026-11-30T14:31:26.294Z"
+    },
+    {
+      "label": "Instructor Reply → Student Question Participant: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:26.450Z"
+    },
+    {
+      "label": "Instructor Reply → Student Question Participant: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:26.604Z"
+    },
+    {
+      "label": "Each recipient has one unread item for the same conversation",
+      "passed": true,
+      "at": "2026-11-30T14:31:26.607Z"
+    },
+    {
+      "label": "After sends with populated feeds: student cannot read instructor feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:31:26.816Z"
+    },
+    {
+      "label": "After sends with populated feeds: instructor cannot read student feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:31:26.952Z"
+    },
+    {
+      "label": "After sends with populated feeds: unsigned feed rejected with missing_user_token",
+      "passed": true,
+      "httpStatus": 400,
+      "at": "2026-11-30T14:31:27.071Z"
+    },
+    {
+      "label": "Student cannot mark Instructor's message read",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:31:27.225Z"
+    },
+    {
+      "label": "Denied cross-recipient read-state change: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:27.377Z"
+    },
+    {
+      "label": "Denied cross-recipient read-state change: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:27.541Z"
+    },
+    {
+      "label": "Denied mutation leaves Instructor item unread",
+      "passed": true,
+      "at": "2026-11-30T14:31:27.543Z"
+    },
+    {
+      "label": "Instructor can mark own item read",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:27.703Z"
+    },
+    {
+      "label": "Instructor marks own item read; fresh authenticated fetch: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:27.867Z"
+    },
+    {
+      "label": "Instructor marks own item read; fresh authenticated fetch: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:28.059Z"
+    },
+    {
+      "label": "Knock stores Instructor read state; Student remains unread",
+      "passed": true,
+      "at": "2026-11-30T14:31:28.061Z"
+    },
+    {
+      "label": "Server message and recipient feed agree on read timestamp",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:31:28.190Z"
+    },
+    {
+      "label": "instructor is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:32:00.147Z"
+    },
+    {
+      "label": "student is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:32:00.530Z"
+    },
+    {
+      "label": "Later visit: fresh process and freshly signed tokens: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:32:00.698Z"
+    },
+    {
+      "label": "Later visit: fresh process and freshly signed tokens: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:32:00.894Z"
+    },
+    {
+      "label": "Later visit: same instructor items and authoritative read state",
+      "passed": true,
+      "at": "2026-11-30T14:32:00.897Z"
+    },
+    {
+      "label": "Later visit: same student items and authoritative read state",
+      "passed": true,
+      "at": "2026-11-30T14:32:00.898Z"
+    },
+    {
+      "label": "Later visit with populated feeds: student cannot read instructor feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:32:01.135Z"
+    },
+    {
+      "label": "Later visit with populated feeds: instructor cannot read student feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:32:01.279Z"
+    },
+    {
+      "label": "Later visit with populated feeds: unsigned feed rejected with missing_user_token",
+      "passed": true,
+      "httpStatus": 400,
+      "at": "2026-11-30T14:32:01.417Z"
+    },
+    {
+      "label": "instructor is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:33:16.149Z"
+    },
+    {
+      "label": "student is the expected synthetic identity without email/phone",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:33:16.522Z"
+    },
+    {
+      "label": "Later visit: fresh process and freshly signed tokens: instructor authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:33:16.688Z"
+    },
+    {
+      "label": "Later visit: fresh process and freshly signed tokens: student authenticated feed",
+      "passed": true,
+      "httpStatus": 200,
+      "at": "2026-11-30T14:33:16.919Z"
+    },
+    {
+      "label": "Later visit: same instructor items and authoritative read state",
+      "passed": true,
+      "at": "2026-11-30T14:33:16.922Z"
+    },
+    {
+      "label": "Later visit: same student items and authoritative read state",
+      "passed": true,
+      "at": "2026-11-30T14:33:16.923Z"
+    },
+    {
+      "label": "Later visit with populated feeds: student cannot read instructor feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:33:17.066Z"
+    },
+    {
+      "label": "Later visit with populated feeds: instructor cannot read student feed",
+      "passed": true,
+      "httpStatus": 403,
+      "at": "2026-11-30T14:33:17.202Z"
+    },
+    {
+      "label": "Later visit with populated feeds: unsigned feed rejected with missing_user_token",
+      "passed": true,
+      "httpStatus": 400,
+      "at": "2026-11-30T14:33:17.329Z"
+    }
+  ],
+  "snapshots": [
+    {
+      "key": "empty",
+      "label": "Before any workflow sends",
+      "at": "2026-11-30T14:26:07.043Z",
+      "feeds": {
+        "instructor": {
+          "total": 0,
+          "unread": 0,
+          "unseen": 0,
+          "entries": []
+        },
+        "student": {
+          "total": 0,
+          "unread": 0,
+          "unseen": 0,
+          "entries": []
+        }
+      }
+    },
+    {
+      "key": "empty",
+      "label": "Before any workflow sends",
+      "at": "2026-11-30T14:31:24.197Z",
+      "feeds": {
+        "instructor": {
+          "total": 0,
+          "unread": 0,
+          "unseen": 0,
+          "entries": []
+        },
+        "student": {
+          "total": 0,
+          "unread": 0,
+          "unseen": 0,
+          "entries": []
+        }
+      }
+    },
+    {
+      "key": "question",
+      "label": "Student Question → Instructor",
+      "at": "2026-11-30T14:31:25.399Z",
+      "feeds": {
+        "instructor": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYg7dgmq34VfLIHnm27cL3iM7",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-question-v1",
+              "activityType": "question",
+              "insertedAt": "2026-11-30T14:31:24.836100Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        },
+        "student": {
+          "total": 0,
+          "unread": 0,
+          "unseen": 0,
+          "entries": []
+        }
+      }
+    },
+    {
+      "key": "reply",
+      "label": "Instructor Reply → Student Question Participant",
+      "at": "2026-11-30T14:31:26.606Z",
+      "feeds": {
+        "instructor": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYg7dgmq34VfLIHnm27cL3iM7",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-question-v1",
+              "activityType": "question",
+              "insertedAt": "2026-11-30T14:31:24.836100Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        },
+        "student": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYgR8aX8ZGp7oMekBzkazRpDs",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-reply-v1",
+              "activityType": "reply",
+              "insertedAt": "2026-11-30T14:31:26.036616Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "cross-write",
+      "label": "Denied cross-recipient read-state change",
+      "at": "2026-11-30T14:31:27.542Z",
+      "feeds": {
+        "instructor": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYg7dgmq34VfLIHnm27cL3iM7",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-question-v1",
+              "activityType": "question",
+              "insertedAt": "2026-11-30T14:31:24.836100Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        },
+        "student": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYgR8aX8ZGp7oMekBzkazRpDs",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-reply-v1",
+              "activityType": "reply",
+              "insertedAt": "2026-11-30T14:31:26.036616Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "read",
+      "label": "Instructor marks own item read; fresh authenticated fetch",
+      "at": "2026-11-30T14:31:28.061Z",
+      "feeds": {
+        "instructor": {
+          "total": 1,
+          "unread": 0,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYg7dgmq34VfLIHnm27cL3iM7",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-question-v1",
+              "activityType": "question",
+              "insertedAt": "2026-11-30T14:31:24.836100Z",
+              "readAt": "2026-11-30T14:31:27.636190Z",
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        },
+        "student": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYgR8aX8ZGp7oMekBzkazRpDs",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-reply-v1",
+              "activityType": "reply",
+              "insertedAt": "2026-11-30T14:31:26.036616Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "revisit",
+      "label": "Later visit: fresh process and freshly signed tokens",
+      "at": "2026-11-30T14:32:00.896Z",
+      "feeds": {
+        "instructor": {
+          "total": 1,
+          "unread": 0,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYg7dgmq34VfLIHnm27cL3iM7",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-question-v1",
+              "activityType": "question",
+              "insertedAt": "2026-11-30T14:31:24.836100Z",
+              "readAt": "2026-11-30T14:31:27.636190Z",
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        },
+        "student": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYgR8aX8ZGp7oMekBzkazRpDs",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-reply-v1",
+              "activityType": "reply",
+              "insertedAt": "2026-11-30T14:31:26.036616Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "revisit",
+      "label": "Later visit: fresh process and freshly signed tokens",
+      "at": "2026-11-30T14:33:16.920Z",
+      "feeds": {
+        "instructor": {
+          "total": 1,
+          "unread": 0,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYg7dgmq34VfLIHnm27cL3iM7",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-question-v1",
+              "activityType": "question",
+              "insertedAt": "2026-11-30T14:31:24.836100Z",
+              "readAt": "2026-11-30T14:31:27.636190Z",
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        },
+        "student": {
+          "total": 1,
+          "unread": 1,
+          "unseen": 1,
+          "entries": [
+            {
+              "id": "3MpYgR8aX8ZGp7oMekBzkazRpDs",
+              "conversationId": "wf-cadence-conversation-v1",
+              "activityId": "wf-cadence-reply-v1",
+              "activityType": "reply",
+              "insertedAt": "2026-11-30T14:31:26.036616Z",
+              "readAt": null,
+              "seenAt": null,
+              "archivedAt": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "captureComplete": true,
+  "revisitComplete": true,
+  "limitations": [
+    "Synthetic events only. Cadence event capture, Enrollment eligibility, identity/session binding and navigation access checks are not integrated or validated.",
+    "REST feed creation/fetch, not a WebSocket/browser real-time test or a latency guarantee.",
+    "A later fresh-process fetch demonstrates short-lived persistence only, not an aging/retention test.",
+    "Read/unread mutations demonstrate vendor affordances; they do not choose Cadence's final read actions, badge or interaction.",
+    "No retry/duplicate guarantee, outage behavior, unavailable-target behavior, or final lifecycle policy is established.",
+    "No exact dashboard metering delta or verified hard cap. No paid spending, email or real-recipient delivery."
+  ],
+  "documentation": [
+    {
+      "url": "https://docs.knock.app/manage-your-account/knock-plans",
+      "finding": "A successfully delivered recipient/channel message counts once; Development usage can accrue; in-app feeds do not support sandbox mode."
+    },
+    {
+      "url": "https://knock.app/pricing",
+      "finding": "Free advertises 10,000 messages/month; FAQ says messages are not hard-capped. Documentation, not a verified account-specific cap."
+    },
+    {
+      "url": "https://docs.knock.app/manage-your-account/data-retention",
+      "finding": "Feed items and status updates remain available indefinitely; Free message logs and API logs expire after 30 days. Not tested by aging."
+    },
+    {
+      "url": "https://docs.knock.app/integrations/in-app/feeds",
+      "finding": "Sent content/metadata cannot be updated; default responses include trigger data and recipient/actor properties. Minimal metadata and authorized Cadence detail lookups matter."
+    }
+  ],
+  "stopped": false,
+  "rejectedTriggers": [
+    {
+      "activityType": "question",
+      "recipient": "wf-cadence-setup-instructor-v1",
+      "actor": "wf-cadence-setup-student-v1",
+      "requestedAt": "2026-11-30T14:26:07.045Z",
+      "state": "not-confirmed-do-not-retry",
+      "idempotencyKey": "wf-cadence-in-app-fit-v1-wf-cadence-question-v1-2026-11-30",
+      "httpStatus": 404
+    }
+  ],
+  "workflowCorrection": {
+    "at": "2026-11-30T14:31:22.471Z",
+    "observation": "Human reported Trigger API Call → End (empty draft); then added the in-app step and confirmed a Development commit.",
+    "reasonForResume": "Original request returned explicit HTTP 404 with no accepted run. Only successful responses are idempotency-cached per vendor docs. Preserve rejection and reuse the same key; still at most two accepted one-recipient triggers.",
+    "source": "https://docs.knock.app/api-reference/overview/idempotent-requests"
+  },
+  "captureFinishedAt": "2026-11-30T14:31:28.191Z",
+  "lastRevisitAt": "2026-11-30T14:33:16.920Z",
+  "revisitAgeSeconds": 112
+}
