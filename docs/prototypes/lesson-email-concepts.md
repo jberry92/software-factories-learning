@@ -80,4 +80,8 @@ evidence that an email client will render the concept correctly.
 
 ## Verdict
 
-Awaiting live human reaction. No concept selected or ticket resolved yet.
+The human selected **A — Private nudge**: “A is the best yes.”
+The canonical resolution lives on
+[Explore lesson email notification concepts](https://github.com/jberry92/software-factories-learning/issues/11).
+The complete set of contrasting concepts remains here as the primary-source
+prototype; none is production code or a production-ready email template.
