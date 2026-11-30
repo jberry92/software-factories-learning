@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import type { Route } from "./+types/layout.app";
 import { Sidebar } from "~/components/sidebar";
+import { NotificationPrototype } from "~/components/notification.prototype";
 import { DevUI } from "~/components/dev-ui";
 import { Toaster } from "sonner";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
@@ -185,7 +186,11 @@ export async function loader({ request }: Route.LoaderArgs) {
           course.courseId
         );
         const totalLessons = getTotalLessonCount(course.courseId);
-        const progress = calculateProgress(currentUserId, course.courseId, false);
+        const progress = calculateProgress(
+          currentUserId,
+          course.courseId,
+          false
+        );
         return {
           courseId: course.courseId,
           title: course.courseTitle,
@@ -228,15 +233,20 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
   } = loaderData;
 
   return (
-    <div className="flex h-screen overflow-hidden">
-      <Sidebar
-        currentUser={currentUser}
-        recentCourses={recentCourses}
-        isTeamAdmin={userIsTeamAdmin}
-      />
-      <main className="flex-1 overflow-y-auto">
+    <>
+      <NotificationPrototype
+        sidebar={(entry, compact) => (
+          <Sidebar
+            currentUser={currentUser}
+            recentCourses={recentCourses}
+            isTeamAdmin={userIsTeamAdmin}
+            notificationEntry={entry}
+            compactNotifications={compact}
+          />
+        )}
+      >
         <Outlet />
-      </main>
+      </NotificationPrototype>
       <DevUI
         users={users}
         currentUser={currentUser}
@@ -245,6 +255,6 @@ export default function AppLayout({ loaderData }: Route.ComponentProps) {
         countries={countries}
       />
       <Toaster position="bottom-right" richColors closeButton />
-    </div>
+    </>
   );
 }
